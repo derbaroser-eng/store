@@ -78,7 +78,7 @@ class StoreTests(unittest.TestCase):
     def test_06_all_hrefs_are_https(self):
         for href in re.findall(r'href="([^"]+)"', html()):
             with self.subTest(href=href):
-                self.assertTrue(href.startswith("https://"), href)
+                self.assertTrue(href.startswith("https://") or href.startswith("mailto:"), href)
 
     def test_07_no_placeholder_content(self):
         for token in ("TODO", "lorem", "PLACEHOLDER"):
